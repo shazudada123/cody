@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/JPG" href="IMG_7386.JPG">
+    <title>CodySync</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script> -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: helvetica;
+            box-sizing: border-box;
+        }
+
+        .bg {
+            object-fit: cover;
+            width: 100%;
+            position: absolute;
+            z-index: -1;
+            /* opacity: 0.9; */
+            height: 250px;
+        }
+
+        .container {
+            max-width: 80%;
+            /* background-color: rgb(156, 128, 163); */
+            padding: 34px;
+            margin: auto;
+            text-align: center;
+        }
+
+        body {
+            background: white;
+            color: black;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        nav .container-fluid {
+            height: 70px;
+            /* background-color: rgb(7, 4, 10); */
+            background-color: white;
+        }
+
+        .navbar li {
+            transition: 0.3s ease;
+        }
+
+        .navbar li a:hover {
+            text-decoration: underline;
+            background-color: #d3c2c2;
+            font-weight: bold;
+        }
+
+        .wrapper {
+            padding: 10px 10%;
+        }
+
+        #card-area {
+            padding: 30px 0;
+        }
+
+        .box-area {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-gap: 40px;
+            margin-top: 27px;
+        }
+
+        .box {
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .box img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+            transition: transform 0.5;
+        }
+
+        .overlay {
+            height: 0;
+            width: 100%;
+            background: linear-gradient(transparent, whitesmoke 58%);
+            border-radius: 10px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            /* #1c1c1c */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            text-align: center;
+            font-size: 14px;
+            transition: height 0.5s;
+        }
+
+        .overlay p {
+            font-weight: 500px;
+            margin-bottom: 5px;
+            margin-top: 40%;
+            font-family: bebas neue;
+            /* font-size: 30px; */
+            letter-spacing: 20x;
+        }
+
+        .overlay a {
+            margin-top: 10px;
+            color: #262626;
+            text-decoration: none;
+            font-size: 14px;
+            background: #fff;
+            border-radius: 50px;
+            text-align: center;
+            padding: 5px 15px;
+        }
+
+        .boxLhover img {
+            transform: scale(1.2);
+        }
+
+        .box:hover .overlay {
+            height: 100%;
+        }
+
+        /* Carousel styles */
+
+        .carousel-item {
+            height: 500px;
+            /* Adjust this value according to your needs */
+            /* background-color: black; */
+        }
+
+        .carousel-item img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            /* This will make sure the entire image is visible */
+            object-position: center;
+            /* Centers the image within the element */
+        }
+
+        .carousel-item video {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            /* This will make sure the entire image is visible */
+            object-position: center;
+            /* Centers the image within the element */
+            /* background-color: black; */
+        }
+
+        .link p a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .link p a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBARRRRRR -->
+
+
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="./logo.png" width="210px" height="65px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active text-dark" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#card-area">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#package">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#services">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- IMAGEEEEEE -->
+
+    <div>
+        <img class="bg" src="./Assets/thumbnail/main-banner2.webp" alt="">
+        <div class="container">
+            <h1 style="font-size: 55px; color: white; padding-top: 25px; font-weight: lighter;">Transforming visions into vibrant realities</h1>
+            <br>
+            <p class="card-text" style="font-size: 18px; color: white;font-weight: lighter;">One stop solution for all the gamers, streamers and corporate communities out there.
+            </p>
+            <br>
+            <br>
+        </div>
+    </div>
+
+    <!-- cardsssss -->
+
+    <div id="card-area">
+        <div class="fw-bold" style="display: flex; justify-content: center; align-items: center; ">
+            <H3 class="fw-bolder" style="text-decoration: underline; font-size: 30px;">PORTFOLIO</H3>
+        </div>
+        <div class="wrapper">
+            <div class="box-area">
+                <div class="box" id="logo">
+                    <h3 class="text-center p-3">Logos</h3>
+                    <img src="./thumbnail/logo.webp" alt="">
+                    <div class="overlay">
+                        <p>Check out our extensive collection of logos. Each design is crafted to perfectly represent your brand’s identity, making a lasting impression on your audience.
+                        </p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#logoGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="box" id="banner">
+                    <h3 class="text-center p-3">Banners</h3>
+                    <img src="./thumbnail/banner.webp" alt="">
+                    <div class="overlay">
+                        <p>Explore our diverse range of banner designs. Whether for promotional use or enhancing your online presence, our banners are designed to capture attention and convey your message effectively.
+                        </p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#bannerGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="box" id="Overlay">
+                    <h3 class="text-center p-3">Static Overlay</h3>
+                    <img src="./thumbnail/static-overley.webp" alt="">
+                    <div class="overlay">
+                        <p>Explore our diverse range of static overlay designs. These overlays are perfect for adding a professional touch to your streams and videos, ensuring a consistent and polished look</p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#soverleyGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="box" id="Emotes">
+                    <h3 class="text-center p-3">Static Emotes</h3>
+                    <img src="./thumbnail/static-emote.webp" alt="">
+                    <div class="overlay">
+                        <p>Check out our extensive collection of static emotes. Designed to add fun and expressiveness to your streams and chats, our emotes are a great way to engage with your community.</p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#semoteGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="card-area">
+        <div class="wrapper">
+            <div class="box-area">
+                <div class="box" id="Animated">
+                    <h3 class="text-center p-3">Animated Overlay</h3>
+                    <img src="./thumbnail/ani-overley.webp" alt="">
+                    <div class="overlay">
+                        <p>Discover our dynamic and eye-catching animated overlay designs. These overlays add movement and excitement to your content, making your streams stand out and keeping your audience engaged.
+                        </p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#aoverleyGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="box" id="AnimatedEmotes">
+                    <h3 class="text-center p-3">Animated Emotes</h3>
+                    <img src="./thumbnail/ani-emote.webp" alt="">
+                    <div class="overlay">
+                        <p>Explore our vibrant collection of animated emotes. These emotes bring extra personality and liveliness to your streams, helping you to connect with your audience in a fun and interactive way.</p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#aemoteGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="box" id="Vtuber">
+                    <h3 class="text-center p-3">Vtuber</h3>
+                    <img src="./thumbnail/vtube.webp" alt="">
+                    <div class="overlay">
+                        <p>Check out our extensive collection of Vtuber content. From character designs to full animations, we offer everything you need to create a captivating Vtuber persona and engage your viewers.</p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#vtubeGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+                <div class="box" id="Corporate">
+                    <h3 class="text-center p-3">Corporate</h3>
+                    <img src="./thumbnail/corporate.JPG" alt="">
+                    <div class="overlay">
+                        <p>Discover professional designs, animations, and videos for corporates. Perfect for enhancing business presentations, marketing materials, and digital campaigns. Check it out now!
+                        </p>
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#corporateGalleryModal">
+                            View All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CAROUSELLLLL INSIDEE CARDDDDD -->
+
+
+    <div class="modal fade" id="logoGalleryModal" tabindex="-1" aria-labelledby="logoGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logoGalleryModalLabel">Logo Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="carouselExampleIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="10" aria-label="Slide 11"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="11" aria-label="Slide 12"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="12" aria-label="Slide 13"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="13" aria-label="Slide 14"></button>
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="14" aria-label="Slide 15"></button>
+                            <!-- Add more buttons for more slides if needed -->
+                        </div>
+
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="Assets/logo/logo1.jpg" class="d-block w-100" alt="Logo 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo2.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo4.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo5.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo6.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo7.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo8.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo9.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo10.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo11.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo12.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo13.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo14.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo15.jpg" class="d-block w-100" alt="Logo 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/logo/logo16.jpg" class="d-block w-100" alt="Logo 3">
+                            </div>
+                            <!-- Additional carousel items if more logos -->
+                        </div>
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTIOM TWOO -->
+
+
+    <div class="modal fade" id="bannerGalleryModal" tabindex="-1" aria-labelledby="bannerGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bannerGalleryModalLabel">Banner Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="bannerCarouselIndicators" class="carousel slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="Assets/banner/ban1.jpg" class="d-block w-100" alt="Banner 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban2.jpg" class="d-block w-100" alt="Banner 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban3.jpg" class="d-block w-100" alt="Banner 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban4.jpg" class="d-block w-100" alt="Banner 4">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban5.jpg" class="d-block w-100" alt="Banner 5">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban6.jpg" class="d-block w-100" alt="Banner 6">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban7.jpg" class="d-block w-100" alt="Banner 7">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban8.jpg" class="d-block w-100" alt="Banner 8">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban9.jpg" class="d-block w-100" alt="Banner 9">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="Assets/banner/ban10.jpg" class="d-block w-100" alt="Banner 10">
+                            </div>
+                            <!-- Additional slides -->
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#bannerCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION THREE -->
+    <!-- Modal Static Overlay -->
+
+
+    <div class="modal fade" id="soverleyGalleryModal" tabindex="-1" aria-labelledby="soverleyGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="soverleyGalleryModalLabel">Static Overlay Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="soverleyCarouselIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="./Assets/static overley/over1.jpg" class="d-block w-100" alt="Overlay 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over2.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over3.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over4.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over5.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over6.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over7.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over8.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over9.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/static overley/over10.jpg" class="d-block w-100" alt="Overlay 2">
+                            </div>
+                            <!-- More items -->
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#soverleyCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION FOUR -->
+    <!-- Modal Static emotes -->
+
+
+    <div class="modal fade" id="semoteGalleryModal" tabindex="-1" aria-labelledby="semoteGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="semoteGalleryModalLabel">Static Emote Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="semoteCarouselIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <!-- Add more buttons if needed -->
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="./Assets/emotes/emo1.jpg" class="d-block w-100" alt="Emote 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/emotes/emo2.jpg" class="d-block w-100" alt="Emote 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/emotes/emo3.jpg" class="d-block w-100" alt="Emote 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/emotes/emo4.jpg" class="d-block w-100" alt="Emote 4">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/emotes/emo5.jpg" class="d-block w-100" alt="Emote 5">
+                            </div>
+                            <!-- More items -->
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#semoteCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION FIVEEEEEEE -->
+    <!-- Modal Animated Overlay -->
+
+
+    <div class="modal fade" id="aoverleyGalleryModal" tabindex="-1" aria-labelledby="aoverleyGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="aoverleyGalleryModalLabel">Animated Overlay Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="aoverleyCarouselIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="10" aria-label="Slide 11"></button>
+                            <button type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide-to="11" aria-label="Slide 12"></button>
+
+
+                            <!-- Add more buttons if needed -->
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley1.mp4" type="video/mp4"
+                                        style="width: 100%;">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley2.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley3.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley4.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley5.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley6.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley7.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley8.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley9.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley10.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley11.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated overley/overley12.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+
+                            <!-- More videos -->
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#aoverleyCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- SECTIONNN SIXXX -->
+
+
+    <!-- Modal Animated Emote Gallery -->
+    <div class="modal fade" id="aemoteGalleryModal" tabindex="-1" aria-labelledby="aemoteGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="aemoteGalleryModalLabel">Animated Emote Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="aemoteCarouselIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                            <button type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide-to="10" aria-label="Slide 11"></button>
+
+
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <!-- Sample Video Item -->
+                            <div class="carousel-item active">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo1.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo2.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo3.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo4.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo5.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo6.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo7.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo8.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo9.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo10.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/animated emotes/emo11.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <!-- Add more video items as needed -->
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#aemoteCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- SECTIONNN SEVENTHHHH -->
+
+    <!-- Modal VTube Gallery -->
+    <div class="modal fade" id="vtubeGalleryModal" tabindex="-1" aria-labelledby="vtubeGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="vtubeGalleryModalLabel">VTube Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="vtubeCarouselIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+
+
+                            <!-- More buttons as needed -->
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube1.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube2.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube3.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube4.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube5.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube6.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube7.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube8.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube9.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/vTuber/vtube10.m4v" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <!-- Additional video items as needed -->
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#vtubeCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTIONN EIGHHTTTTTT-->
+
+    <div class="modal fade" id="corporateGalleryModal" tabindex="-1" aria-labelledby="corporateGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="corporateGalleryModalLabel">Corporate Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body with Carousel -->
+                <div class="modal-body">
+                    <div id="corporateCarouselIndicators" class="carousel carousel-dark slide" data-bs-ride="carousel">
+                        <!-- Thumbnail Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                            <button type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                        </div>
+
+                        <!-- Carousel items -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/856856 (1).mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/IMG_6127.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/IMG_6128.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/IMG_6129.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/IMG_6130.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/IMG_6131.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video class="video-container" controls autoplay loop muted style="width: 100%;">
+                                    <source src="./Assets/Corporate/IMG_6132.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+
+                            <div class="carousel-item">
+                                <img src="./Assets/Corporate/logo portfolio_pages-to-jpg-0001.jpg" class="d-block w-100" alt="Banner 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/Corporate/logo portfolio_pages-to-jpg-0002.jpg" class="d-block w-100" alt="Banner 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/Corporate/logo portfolio_pages-to-jpg-0003.jpg" class="d-block w-100" alt="Banner 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./Assets/Corporate/logo portfolio_pages-to-jpg-0004.jpg" class="d-block w-100" alt="Banner 4">
+                            </div>
+                        </div>
+                        <!-- Additional slides -->
+
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#corporateCarouselIndicators" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- <div style="display: flex; justify-content: center; align-items: center; height: 120px;">
+        <H3>Gaming Packages</H3>
+    </div> -->
+
+
+
+    <!-- Package Section -->
+
+
+
+
+    <section id="package" style="background-color: black;" class="py-5">
+        <div class="container" id="package">
+            <h2 class="text-center text-light fw-bold mb-4 pb-5" style="text-decoration: underline; font-size: 30px;">
+                Packages</h2>
+            <!-- Row for Cards -->
+            <div class="row">
+                <!-- Starter Guild Package Card -->
+                <div class="col-md-3 ">
+                    <div class="card h-100">
+                        <img src="Assets/thumbnail/stater.webp" class="card-img-top" alt="stater">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-dark fw-bold">Starter Guild Package</h5>
+                            <ul class="card-text text-dark fw-bold" style="text-align: left;">
+                                <li>1x Logo (Static)</li>
+                                <li>1x Banner (Static)</li>
+                                <li>1x Overlay (Static)</li>
+                                <li>6x Panels (Static)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hero's Kit Package Card -->
+                <div class="col-md-3 ">
+                    <div class="card h-100">
+                        <img src="Assets/thumbnail/hero.webp" class="card-img-top" alt="stater">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-dark fw-bold">Hero's Kit Package</h5>
+                            <ul class="card-text text-dark fw-bold" style="text-align: left;">
+                                <li>1x Logo (Static)</li>
+                                <li>1x Banner (Static)</li>
+                                <li>1x Overlay (Static)</li>
+                                <li>5x Emotes (Static)</li>
+                                <li>5x Sub Badges (Static)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Legend's Arsenal Package Card -->
+                <div class="col-md-3 ">
+                    <div class="card h-100">
+                        <img src="Assets/thumbnail/legend.webp" class="card-img-top" alt="stater">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-dark fw-bold">Legend's Arsenal Package</h5>
+                            <ul class="card-text text-dark fw-bold" style="text-align: left;">
+                                <li>1x Logo (Static)</li>
+                                <li>1x Banner (Static)</li>
+                                <li>1x Overlay (Animated)</li>
+                                <li>5x Emotes (Animated)</li>
+                                <li>5x Sub Badges (Static)</li>
+                                <li>1x Intro (Animated)</li>
+                                <li>1x Outro (Animated)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Console Commander Package Card -->
+                <div class="col-md-3">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <img src="Assets/thumbnail/camando.webp" class="card-img-top" alt="stater">
+                            <h5 class="card-title text-dark fw-bold">Console Commander Package</h5>
+                            <ul class="card-text text-dark fw-bold" style="text-align: left;">
+                                <li>1x Logo (Static)</li>
+                                <li>1x Banner (Static)</li>
+                                <li>6x Panels (Static)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Central Get Quote Button -->
+            <div class="text-center mt-4">
+                <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#getQuoteModal">
+                    Get Quote Now!
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Get Quote Modal -->
+
+
+
+
+   <!-- Get Quote Modal -->
+<div class="modal fade" id="getQuoteModal" tabindex="-1" aria-labelledby="getQuoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="getQuoteModalLabel text-dark">Request a Quote</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- UPDATED FORM -->
+        <form id="quoteForm" action="sendmail.php" method="POST">
+          <div class="mb-3">
+            <label for="preferredName" class="form-label text-dark">Preferred Name</label>
+            <input type="text" class="form-control" id="preferredName" name="preferredName" placeholder="Enter your preferred name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label text-dark">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="packageSelect" class="form-label text-dark">Select Package</label>
+            <select class="form-select" id="packageSelect" name="packageSelect" required>
+              <option selected disabled value="">Choose...</option>
+              <option value="Starter Guild Package">Starter Guild Package</option>
+              <option value="Hero's Kit Package">Hero's Kit Package</option>
+              <option value="Legend's Arsenal Package">Legend's Arsenal Package</option>
+              <option value="Console Commander Package">Console Commander Package</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="additionalInfo" class="form-label text-dark">Additional Information (Optional)</label>
+            <textarea class="form-control" name="additionalInfo" id="additionalInfo" rows="3" placeholder="Any additional details or preferences..."></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-dark">Request Quote</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Review Section -->
+
+
+    <section id="services" class=" py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bolder" style="text-decoration: underline; font-size: 30px; font-weight: bolder;">Reviews</h2>
+            <!-- List your services here -->
+
+            <!-- Slider for reviews -->
+            <div id="reviewsCarousel" class="carousel carousel-dark slide" data-bs-ride="carousel">
+
+
+                <!-- Carousel inner -->
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="Assets/reviews/review1.png" class="d-block w-75 mx-auto" alt="Review 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Assets/reviews/review2.png" class="d-block w-75 mx-auto" alt="Review 2">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Assets/reviews/review3.png" class="d-block w-75 mx-auto" alt="Review 3">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Assets/reviews/review4.png" class="d-block w-75 mx-auto" alt="Review 4">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Assets/reviews/review5.png" class="d-block w-75 mx-auto" alt="Review 5">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 1.PNG" class="d-block w-75 mx-auto" alt="Review 6">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 2.PNG" class="d-block w-75 mx-auto" alt="Review 7">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 3.PNG" class="d-block w-75 mx-auto" alt="Review 8">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 4.PNG" class="d-block w-75 mx-auto" alt="Review 9">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 5.PNG" class="d-block w-75 mx-auto" alt="Review 10">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 6.PNG" class="d-block w-75 mx-auto" alt="Review 11">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 7.PNG" class="d-block w-75 mx-auto" alt="Review 12">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 8.PNG" class="d-block w-75 mx-auto" alt="Review 13">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 9.PNG" class="d-block w-75 mx-auto" alt="Review 14">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./reviews/Capture 10.PNG" class="d-block w-75 mx-auto" alt="Review 15">
+                    </div>
+                </div>
+
+
+                <!-- Carousel controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+    <!-- Contact Section -->
+
+
+
+
+    <section id="contact" class="bg-dark text-light">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bolder" style="text-decoration: underline; font-size: 30px;">Contact Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-sm-12 mb-3">
+                    <div class="contact-detail">
+                        <h5 class="text-start">Phone</h5>
+                        <p class="text-start"><i class="fab fa-whatsapp"></i> +92-312-2330263</p>
+                        <!-- Example phone number -->
+                    </div>
+                    <div class="contact-detail">
+                        <h5 class="text-start">Email</h5>
+                        <p class="text-start"><i class="fas fa-envelope"></i> sales@lycan.com</p>
+                        <!-- Example email -->
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 mb-3 text-end link">
+                    <div class="contact-detail">
+                        <h5>Instagram</h5>
+                        <p class="link"><i class="fab fa-instagram text-start"></i> <a href="https://www.instagram.com/codysync_inc/" target="_blank">codysync_inc</a></p>
+                        <!-- Example Instagram link -->
+                    </div>
+                    <div class="contact-detail">
+                        <h5>Twitter</h5>
+                        <p class="link"><i class="fab fa-twitter"></i> <a href="https://twitter.com/codysync_inc" target="_blank">codysync_inc</a></p>
+                        <!-- Example Twitter link -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="text-center text-lg-start text-light bg-dark py-5">
+
+        <hr>
+
+        <!-- Section: Social media -->
+
+        <!-- Section: Links  -->
+        <section class="">
+            <div class="container text-center text-md-start mt-5">
+                <!-- Grid row -->
+                <div class="row mt-3">
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Content -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            <i class="fas fa-gem me-3"></i>Lycans LIMITED
+                        </h6>
+                        <p>
+                            At Lycans, we're the creative force behind the scenes, crafting stunning graphics, captivating videos, and dynamic animations tailored for gamers, streamers, and corporate communities alike. Our fusion of innovation and cultural savvy ensures your content
+                            not only stands out but resonates deeply with your audience. With a dedicated team driven by a passion for turning visions into reality, we guarantee every design reflects the very essence of productivity and creativity
+
+                        </p>
+                        <!-- TrustBox widget - Review Collector -->
+                        <div class="trustpilot-widget" data-locale="en-GB" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="65e236a36f8f1610acf3b62a" data-style-height="52px" data-style-width="100%">
+                            <a href="https://uk.trustpilot.com/review/codysync.com" target="_blank" rel="noopener">Trustpilot</a>
+                        </div>
+                        <!-- End TrustBox widget -->
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Products
+                        </h6>
+                        <p>
+                            <a href="#card-area" class="text-reset">Logo</a>
+                        </p>
+                        <p>
+                            <a href="#card-area" class="text-reset">Banners</a>
+                        </p>
+                        <p>
+                            <a href="#card-area" class="text-reset">Overlays</a>
+                        </p>
+                        <p>
+                            <a href="#card-area" class="text-reset">Emotes</a>
+                        </p>
+                        <p>
+                            <a href="#banner" class="text-reset">vTubers/3D models</a>
+                        </p>
+                        <p>
+                            <a href="#banner" class="text-reset">Animations</a>
+                        </p>
+                        <p>
+                            <a href="#banner" class="text-reset">Corporate </a>
+                        </p>
+
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Useful links
+                        </h6>
+                        <p>
+                            <a href="#services" class="text-reset">Reviews</a>
+                        </p>
+                        <p>
+                            <a href="#package" class="text-reset">Packages</a>
+                        </p>
+                        <p>
+                            <a href="#card-area" class="text-reset">Portfolio</a>
+                        </p>
+                        <p>
+                            <a href="#contact" class="text-reset">Contact</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4 link">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Contact
+                        </h6>
+                        <p><i class="fas fa-home me-3"></i> London, UK</p>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i> sales@lycans.com
+                        </p>
+
+                        <p><i class="fab fa-whatsapp "></i> +92-312-2330263 </p>
+
+                        <p><i class="fab fa-twitter me-3"></i> <a href="https://twitter.com/codysync_inc" target="_blank">Twitter Address </p>
+
+
+                        <p><i class="fab fa-instagram me-3"></i> <a href="https://www.instagram.com/codysync_inc/"
+                                target="_blank"> Insta Address </p>
+
+                    </div>
+                    <!-- Grid column -->
+                </div>
+                <!-- Grid row -->
+            </div>
+        </section>
+        <!-- Section: Links  -->
+
+    </footer>
+    <!-- Footer -->
+
+    <!-- TrustBox script for Trustpilot widget -->
+
+
+    <!-- <script>
+     <?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name    = htmlspecialchars($_POST['preferredName']);
+    $email   = htmlspecialchars($_POST['email']);
+    $package = htmlspecialchars($_POST['packageSelect']);
+    $message = htmlspecialchars($_POST['additionalInfo']);
+
+    $to      = "shazli.lycan@gmail.com";
+    $subject = "New Quote Request from Website";
+    $body    = "Name: $name\nEmail: $email\nPackage: $package\n\nAdditional Info:\n$message";
+    $headers = "From: no-reply@weactive9.com\r\n";
+    $headers .= "Reply-To: $email\r\n";
+
+    if (mail($to, $subject, $body, $headers)) {
+        header("Location: index.php?status=success");
+        exit();
+    } else {
+        header("Location: index.php?status=error");
+        exit();
+    }
+}
+?>
+
+    </script> -->
+
+
+
+    <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
+
+</body>
+
+</html>
